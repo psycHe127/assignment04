@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Delete Book | Library{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <h2 class="mb-3">Delete Book</h2>
+    <p>Are you sure you want to delete "<strong>{{ object.title }}</strong>" by {{ object.author.name }}?</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{% url 'books_list' %}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+  {% if object.cover %}
+  <div class="col-12 col-md-8 col-lg-6 mt-3">
+    <img src="{{ object.cover.url }}" alt="{{ object.title }} cover" class="img-fluid rounded"/>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+

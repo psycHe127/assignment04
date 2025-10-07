@@ -1,0 +1,75 @@
+:root {
+  --brand: #2a4d69;
+  --brand-accent: #4b86b4;
+  --highlight: #adcbe3;
+  --paper: #f7f9fc;
+}
+
+body {
+  background-color: var(--paper);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--brand), var(--brand-accent));
+  color: #fff;
+  border-radius: .75rem;
+}
+
+.book-card {
+  transition: transform .15s ease, box-shadow .15s ease;
+  position: relative;
+  border: 0;
+  border-radius: .5rem;
+  overflow: hidden;
+  background-color: #fff;
+}
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15);
+}
+
+/* Faux spine on the left */
+.book-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: linear-gradient(90deg, rgba(0,0,0,.12), rgba(255,255,255,.2));
+}
+
+/* Page edge shimmer on the right */
+.book-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 6px;
+  background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.05));
+}
+
+.book-cover {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  width: 100%;
+  border-top-right-radius: .5rem;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: 0;
+}
+
+.book-meta {
+  border-top: 1px solid rgba(0,0,0,.05);
+}
+
+.category-chip {
+  background-color: var(--highlight);
+  color: #1b1b1b;
+}
+

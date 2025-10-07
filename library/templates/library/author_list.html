@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Authors | Library{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Authors</h2>
+  <a class="btn btn-primary" href="{% url 'author_add' %}">Add Author</a>
+  </div>
+{% if authors %}
+  <ul class="list-group">
+    {% for a in authors %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ a.name }}
+        <span>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'author_edit' a.pk %}">Edit</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'author_delete' a.pk %}">Delete</a>
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-muted">No authors yet.</p>
+{% endif %}
+{% endblock %}
+
