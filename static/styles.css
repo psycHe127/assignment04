@@ -56,12 +56,15 @@ body {
 }
 
 .book-cover {
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  width: 100%;
-  border-top-right-radius: .5rem;
-  border-bottom-right-radius: 0;
-  border-top-left-radius: 0;
+  aspect-ratio: 3 / 4 !important;
+  object-fit: cover !important;
+  width: 120px !important;
+  height: 120px !important;
+  border-top-right-radius: .5rem !important;
+  border-bottom-right-radius: 0 !important;
+  border-top-left-radius: 0 !important;
+  margin: 0 auto !important;
+  display: block !important;
 }
 
 .book-meta {
